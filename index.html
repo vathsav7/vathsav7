@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>K.SRIVATHSAV Portfolio</title>
+<style>
+  /* Reset */
+  *, *::before, *::after {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+    color: #eee;
+    overflow-x: hidden;
+  }
+
+  /* Animated Background (gradient animation) */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(270deg, #ff512f, #dd2476, #ff512f, #dd2476);
+    background-size: 800% 800%;
+    animation: GradientBG 20s ease infinite;
+    z-index: -1;
+    filter: brightness(0.8);
+  }
+
+  @keyframes GradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.15rem;
+    z-index: 1000;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+
+  nav ul li a {
+    text-decoration: none;
+    color: #f8f8f8;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  nav ul li a:hover {
+    color: #ffce00;
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.15);
+  }
+
+  /* Container */
+  .container {
+    max-width: 1000px;
+    margin: 120px auto 80px auto;
+    padding: 0 20px;
+  }
+
+  /* Header / Home */
+  header#home {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  header#home h1 {
+    font-size: 4rem;
+    font-style: italic;
+    color: #ffce00;
+    text-shadow: 0 0 10px #ffce00;
+    animation: glowText 3s ease-in-out infinite alternate;
+  }
+
+  header#home p {
+    font-style: italic;
+    font-size: 1.4rem;
+    margin-top: 15px;
+    color: #fff7cc;
+    letter-spacing: 1.1px;
+  }
+
+  /* Glow text animation */
+  @keyframes glowText {
+    from {
+      text-shadow:
+        0 0 10px #ffce00,
+        0 0 20px #ffce00,
+        0 0 30px #ffce00,
+        0 0 40px #ffce00,
+        0 0 50px #ffce00;
+    }
+    to {
+      text-shadow:
+        0 0 20px #ffd500,
+        0 0 30px #ffd500,
+        0 0 40px #ffd500,
+        0 0 50px #ffd500,
+        0 0 60px #ffd500;
+    }
+  }
+
+  /* Section styling */
+  section {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 35px 30px;
+    margin-bottom: 70px;
+    box-shadow: 0 0 20px rgba(255, 206, 0, 0.25);
+    backdrop-filter: blur(8px);
+    animation: fadeInUp 1.2s ease forwards;
+  }
+
+  section h2 {
+    font-style: italic;
+    font-size: 2.4rem;
+    color: #ffce00;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #ffce00;
+    padding-bottom: 8px;
+    width: max-content;
+  }
+
+  /* About section */
+  #about {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  #about img {
+    flex-shrink: 0;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid #ffce00;
+    object-fit: cover;
+    box-shadow: 0 0 30px #ffce00aa;
+    animation: pulseGlow 4s ease-in-out infinite;
+  }
+
+  #about .about-text {
+    flex: 1;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #fffbea;
+    font-style: italic;
+  }
+
+  /* Skills */
+  #skills ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  #skills ul li {
+    background: linear-gradient(135deg, #ffce00, #ff8c00);
+    color: #2c2c2c;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-style: italic;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 15px rgba(255, 206, 0, 0.5);
+    cursor: default;
+    transition: transform 0.3s ease;
+  }
+
+  #skills ul li:hover {
+    transform: scale(1.15);
+  }
+
+  /* Projects grid */
+  #projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+  }
+
+  .project-card {
+    background: #1a1a1a;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(255, 206, 0, 0.4);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 45px rgba(255, 206, 0, 0.7);
+  }
+
+  .project-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: filter 0.4s ease;
+  }
+
+  .project-card:hover img {
+    filter: brightness(1);
+  }
+
+  .project-content {
+    padding: 20px;
+    color: #ffce00;
+    font-style: italic;
+  }
+
+  .project-content h3 {
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+  }
+
+  .project-content p {
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    0% {opacity: 0; transform: translateY(30px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px 8px #ffce00aa;
+    }
+    50% {
+      box-shadow: 0 0 30px 15px #ffd500dd;
+    }
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 25px 0;
+    font-style: italic;
+    color: #ddd;
+    border-top: 1px solid #444;
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    #about {
+      flex-direction: column;
+      text-align: center;
+    }
+    #about img {
+      margin-bottom: 25px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <header id="home">
+      <h1>K.SRIVATHSAV</h1>
+      <p>Innovative Web Developer & Designer</p>
+    </header>
+
+    <section id="about">
+      <img src="" alt="K.SRIVATHSAV Profile Photo" />
+      <div class="about-text">
+        <p>Welcome! I'm K.SRIVATHSAV, a professional web developer passionate about creating sleek, modern websites with vibrant animations and top-notch user experience. I combine creativity with technical expertise to bring ideas to life on the web.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML5 & CSS3</li>
+        <li>JavaScript (ES6+)</li>
+        <li>React.js & Redux</li>
+        <li>Node.js & Express</li>
+        <li>Responsive Design</li>
+        <li>UI/UX Design</li>
+        <li>Git & GitHub</li>
+        <li>Animation with CSS & GSAP</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <div class="project-card" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80" alt="Project: Portfolio Website" />
+        <div class="project-content">
+          <h3>Portfolio Website</h3>
+          <p>A responsive portfolio website built with React and modern CSS animations.</p>
+        </div>
+      </div>
+
+      <div class="project-card" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=600&q=80" alt="Project: E-commerce Store" />
+        <div class="project-content">
+          <h3>E-commerce Store</h3>
+          <p>Full-stack e-commerce platform developed using Node.js, Express, and MongoDB.</p>
+        </div>
+      </div>
+
+      <div class="project-card" tabindex="0" role="button" aria-pressed="false">
+        <img src="https://images.unsplash.com/photo-1506765515384-028b60a970df?auto=format&fit=crop&w=600&q=80" alt="Project: Interactive Blog" />
+        <div class="project-content">
+          <h3>Interactive Blog</h3>
+          <p>Modern blogging platform with markdown support, user authentication, and rich UX.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <footer>
+    &copy; 2025 K.SRIVATHSAV | Crafted with Passion & Code
+  </footer>
+
+</body>
+</html>
